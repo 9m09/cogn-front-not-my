@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HousingAid — Affordable Housing Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+<div id="home-page">
+  <div class="home-grid-bg"></div>
+  <div class="home-accent"></div>
+
+  <nav class="home-nav">
+    <div class="home-logo">
+      <div class="home-logo-icon">🏠</div>
+      HousingAid
+    </div>
+    <div class="ml-auto flex gap-3 items-center">
+      <span class="badge badge-green">● System Online</span>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">v2.4.0</span>
+    </div>
+  </nav>
+
+  <div class="home-hero">
+    <div class="home-hero-text">
+      <div class="home-eyebrow">Affordable Housing &amp; Urban Shelter</div>
+      <h1 class="home-title">
+        Manage Housing.<br>
+        Serve <span>Communities</span>.
+      </h1>
+      <p class="home-desc">
+        A unified platform for housing boards, municipalities, and welfare agencies to administer housing programs, shelter allocation, and compliance — with full transparency and accountability.
+      </p>
+      <div class="flex gap-3 flex-wrap">
+        <div class="badge badge-amber">🏛 Government Grade</div>
+        <div class="badge badge-blue">🔒 Role-Based Access</div>
+        <div class="badge badge-green">📊 Real-Time Analytics</div>
+      </div>
+      <div class="home-stats">
+        <div>
+          <div class="home-stat-val">6</div>
+          <div class="home-stat-lbl">User Roles</div>
+        </div>
+        <div>
+          <div class="home-stat-val">8</div>
+          <div class="home-stat-lbl">Modules</div>
+        </div>
+        <div>
+          <div class="home-stat-val">99.9%</div>
+          <div class="home-stat-lbl">Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Panel -->
+    <div class="auth-panel">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" onclick="switchAuthTab('register')">Register</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" id="login-email" placeholder="officer@housingaid.gov" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sign in as (Demo)</label>
+          <select class="form-select" id="demo-role">
+            <option value="CITIZEN">Citizen</option>
+            <option value="OFFICER">Housing Officer</option>
+            <option value="MANAGER">Program Manager</option>
+            <option value="ALLOCATION">Allocation Officer</option>
+            <option value="COMPLIANCE">Compliance Officer</option>
+            <option value="AUDITOR">Government Auditor</option>
+            <option value="ADMIN">Administrator</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-full" onclick="handleLogin()" id="login-btn">
+          Sign In to Dashboard →
+        </button>
+        <div style="text-align:center; font-size:11px; color:var(--text3); margin-top:4px;">
+          Demo mode — select a role to preview
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form hidden">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" id="reg-fname" placeholder="Arjun" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" id="reg-lname" placeholder="Mehta" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="reg-email" placeholder="arjun@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" type="tel" id="reg-phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" id="reg-password" placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary w-full" onclick="handleRegister()">
+          Create Account →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app-layout" class="hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏠</div>
+      HousingAid
+    </div>
+    <div class="sidebar-role" id="sidebar-role-badge">CITIZEN</div>
+    <nav id="sidebar-nav" class="sidebar-section"></nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+        <div>
+          <div class="sidebar-user-name" id="sidebar-uname">User</div>
+          <div class="sidebar-user-role" id="sidebar-urole">Role</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost w-full btn-sm" onclick="handleLogout()">⎋ Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <header class="topbar">
+      <div>
+        <div class="topbar-breadcrumb" id="topbar-breadcrumb">HousingAid</div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="ml-auto flex items-center gap-3" style="position:relative;">
+        <div class="topbar-notif" id="notif-btn" onclick="toggleNotifPanel()">
+          🔔 <div class="notif-dot"></div>
+        </div>
+        <!-- Notification panel -->
+        <div class="notif-panel hidden" id="notif-panel">
+          <div class="notif-panel-header">
+            Notifications
+            <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+    </header>
+    <main class="page-content" id="page-content">
+      <!-- Pages rendered here -->
+    </main>
+  </div>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-container"></div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script src="src/js/admin.js"></script>
+<script src="src/js/allocation.js"></script>
+<script src="src/js/api.js"></script>
+<script src="src/js/auditor.js"></script>
+<script src="src/js/auth.js"></script>
+<script src="src/js/citizen.js"></script>
+<script src="src/js/compliance.js"></script>
+<script src="src/js/manager.js"></script>
+<script src="src/js/mock.js"></script>
+<script src="src/js/model.js"></script>
+<script src="src/js/notification.js"></script>
+<script src="src/js/officer.js"></script>
+<script src="src/js/render.js"></script>
+<script src="src/js/router.js"></script>
+<script src="src/js/state.js"></script>
+
+</body>
+</html>

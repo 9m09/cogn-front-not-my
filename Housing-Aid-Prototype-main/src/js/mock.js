@@ -1,0 +1,55 @@
+const MOCK = {
+  applications: [
+    { id:'APP-0041', citizen:'Priya Sharma', program:'Pradhan Mantri Awas Yojana', date:'2025-03-12', status:'PENDING' },
+    { id:'APP-0040', citizen:'Rahul Desai',  program:'Rajiv Awas Yojana',           date:'2025-03-10', status:'APPROVED' },
+    { id:'APP-0039', citizen:'Meena Joshi',  program:'Urban Shelter Scheme',         date:'2025-03-08', status:'REJECTED' },
+    { id:'APP-0038', citizen:'Arun Kumar',   program:'Pradhan Mantri Awas Yojana', date:'2025-03-05', status:'UNDER_REVIEW' },
+    { id:'APP-0037', citizen:'Sita Patel',   program:'Rajiv Awas Yojana',           date:'2025-03-02', status:'APPROVED' },
+    { id:'APP-0036', citizen:'Dev Reddy',    program:'Urban Shelter Scheme',         date:'2025-02-28', status:'PENDING' },
+  ],
+  units: [
+    { id:'UNIT-101', location:'Sector 12, Delhi', type:'Apartment', capacity:4, status:'AVAILABLE' },
+    { id:'UNIT-102', location:'Zone B, Mumbai',   type:'Shelter',   capacity:8, status:'OCCUPIED' },
+    { id:'UNIT-103', location:'Block C, Chennai', type:'Apartment', capacity:3, status:'AVAILABLE' },
+    { id:'UNIT-104', location:'Ward 5, Pune',     type:'Apartment', capacity:4, status:'MAINTENANCE' },
+    { id:'UNIT-105', location:'Plot 22, Hyderabad',type:'Shelter',  capacity:12,status:'OCCUPIED' },
+  ],
+  projects: [
+    { id:'PROJ-001', title:'Sector 12 Apartment Block',  start:'2024-01-15', end:'2025-06-30', budget:'₹4.2 Cr', status:'IN_PROGRESS' },
+    { id:'PROJ-002', title:'Zone B Emergency Shelter',   start:'2024-03-01', end:'2024-12-31', budget:'₹1.8 Cr', status:'COMPLETED' },
+    { id:'PROJ-003', title:'Block C Family Housing',     start:'2024-06-01', end:'2025-12-31', budget:'₹6.5 Cr', status:'IN_PROGRESS' },
+    { id:'PROJ-004', title:'Ward 5 Renovation Drive',   start:'2025-01-10', end:'2025-08-31', budget:'₹0.9 Cr', status:'PLANNING' },
+  ],
+  compliance: [
+    { id:'CMP-001', entity:'APP-0040', type:'Application', result:'PASS', date:'2025-03-11', notes:'All documents verified' },
+    { id:'CMP-002', entity:'UNIT-102', type:'Unit',        result:'PASS', date:'2025-03-09', notes:'Occupancy within limits' },
+    { id:'CMP-003', entity:'PROJ-001', type:'Project',     result:'FAIL', date:'2025-03-07', notes:'Budget overrun flagged' },
+    { id:'CMP-004', entity:'APP-0038', type:'Application', result:'PENDING', date:'2025-03-06', notes:'Awaiting income proof' },
+  ],
+  allocations: [
+    { id:'ALLOC-001', application:'APP-0040', unit:'UNIT-101', officer:'Vikram Singh', date:'2025-03-12', status:'ACTIVE' },
+    { id:'ALLOC-002', application:'APP-0037', unit:'UNIT-103', officer:'Pooja Nair',   date:'2025-03-03', status:'ACTIVE' },
+    { id:'ALLOC-003', application:'APP-0035', unit:'UNIT-102', officer:'Vikram Singh', date:'2025-02-25', status:'COMPLETED' },
+  ],
+  users: [
+    { id:'USR-001', name:'Priya Sharma',  role:'CITIZEN',    email:'priya@example.com',  status:'ACTIVE' },
+    { id:'USR-002', name:'Vikram Singh',  role:'OFFICER',    email:'vikram@gov.in',       status:'ACTIVE' },
+    { id:'USR-003', name:'Anita Rao',     role:'MANAGER',    email:'anita@gov.in',        status:'ACTIVE' },
+    { id:'USR-004', name:'Rajesh Gupta',  role:'ADMIN',      email:'rajesh@gov.in',       status:'ACTIVE' },
+    { id:'USR-005', name:'Meena Joshi',   role:'COMPLIANCE', email:'meena@gov.in',        status:'INACTIVE' },
+    { id:'USR-006', name:'Arun Kumar',    role:'AUDITOR',    email:'arun@gov.in',         status:'ACTIVE' },
+  ],
+  auditLogs: [
+    { id:'LOG-001', user:'Vikram Singh', action:'UPDATE', resource:'APP-0040', timestamp:'2025-03-12 14:22' },
+    { id:'LOG-002', user:'Rajesh Gupta', action:'CREATE', resource:'UNIT-105', timestamp:'2025-03-11 09:15' },
+    { id:'LOG-003', user:'Pooja Nair',   action:'DELETE', resource:'ALLOC-003',timestamp:'2025-03-10 16:40' },
+    { id:'LOG-004', user:'Vikram Singh', action:'UPDATE', resource:'APP-0038', timestamp:'2025-03-09 11:05' },
+    { id:'LOG-005', user:'Anita Rao',    action:'CREATE', resource:'PROJ-004', timestamp:'2025-03-08 10:30' },
+  ],
+  notifications: [
+    { title:'Application Approved', msg:'Your application APP-0040 has been approved.', time:'2h ago', cat:'Application', read:false },
+    { title:'Compliance Deadline', msg:'Audit CMP-003 requires action by Mar 20.', time:'5h ago', cat:'Compliance', read:false },
+    { title:'Unit Allocated', msg:'UNIT-101 has been allocated to Rahul Desai.', time:'1d ago', cat:'Unit', read:true },
+    { title:'Project Update', msg:'PROJ-001 milestone completed ahead of schedule.', time:'2d ago', cat:'Project', read:true },
+  ],
+};
